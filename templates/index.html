@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onajon — Maxsus Sovg'a</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <canvas id="bg-stars"></canvas>
+
+  <main class="container">
+    <!-- 1-oyna: Kutib olish -->
+    <section id="screen-welcome" class="card screen active">
+      <div class="badge">Maxsus sovg'a</div>
+      <h1 class="gold-text">Assalomu alaykum, Onajon!</h1>
+      <p class="subtitle">
+        Siz uchun kichik, lekin yurakdan tayyorlangan savol-javob o'yini va
+        maxsus Turtle sovg'asini tayyorladim.
+      </p>
+      <div class="divider"></div>
+      <p class="hint">5 ta savolga rostini aytib javob bering — oxirida syurpriz bor!</p>
+      <button id="btn-start" class="btn-gold">Boshlash</button>
+    </section>
+
+    <!-- 2-oyna: Savol-javob -->
+    <section id="screen-quiz" class="card screen">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="question-counter">1 / 5</span>
+          <span class="progress-label">Farzandlar haqida</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="question-text" class="question-title"></h2>
+      <div id="options-list" class="options-list"></div>
+      <div id="reaction-box" class="reaction-box"></div>
+    </section>
+
+    <!-- 3-oyna: Sovg'ani ochish tugmasi -->
+    <section id="screen-bridge" class="card screen">
+      <div class="badge">Rahmat, Onajon!</div>
+      <h2 class="gold-text">Javoblaringiz qabul qilindi</h2>
+      <p class="subtitle">
+        Endi esa siz uchun Turtle uslubida jonli chiziladigan maxsus sovg'ani oching.
+      </p>
+      <button id="btn-open-gift" class="btn-gold btn-pulse">Sovg'ani ochish</button>
+    </section>
+
+    <!-- 4-oyna: Turtle uslubidagi jonli animatsiya -->
+    <section id="screen-gift" class="card card-wide screen">
+      <div class="badge">Turtle Sovg'a</div>
+      <div class="canvas-frame">
+        <canvas id="turtle-canvas" width="760" height="520"></canvas>
+      </div>
+      <div id="gift-message" class="gift-message">
+        <h2 class="gold-text">Onajon, sizni juda yaxshi ko'raman!</h2>
+        <p class="letter-text">
+          Har bir mehringiz, tabassumingiz va duoyingiz uchun rahmat.
+          Baxtimizga doim sog'-salomat va xursand bo'lib yuring!
+        </p>
+        <p class="author-credit">Bu loyihani yasagan o'g'lingiz: <span>Akbarshox</span></p>
+
+        <div class="video-section">
+          <div class="divider"></div>
+          <p class="video-author">Video muallifi: <span>Asrorbek</span></p>
+          <div class="video-frame">
+            <video controls playsinline preload="metadata">
+              <source src="{{ url_for('static', filename='videos/ukam_video.mp4') }}" type="video/mp4" />
+              Brauzeringiz videoni qo'llab-quvvatlamaydi.
+            </video>
+          </div>
+        </div>
+      </div>
+      <div class="gift-actions">
+        <button id="btn-replay" class="btn-outline">Qayta chizish</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
